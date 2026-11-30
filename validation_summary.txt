@@ -1,0 +1,86 @@
+Raw shape: (520, 13)
+Clean shape: (500, 18)
+
+CLEANING LOG
+  Exact duplicate rows removed: 20
+  Department: labels corrected (besides extra spaces): 70
+  Gender: labels corrected (besides extra spaces): 64
+  City: labels corrected (besides extra spaces): 74
+  Age: values outside 18 to 65 set to blank: 8
+  Annual_Salary_INR: values outside 200000 to 5000000 set to blank: 8
+  Performance_Rating: values outside 1 to 5 set to blank: 8
+  Training_Hours: values outside 0 to 200 set to blank: 4
+  Exit dates earlier than joining date set to blank: 5
+  Department: filled from Job_Title: 20
+  Gender: blank filled as 'Not Specified': 15
+  City: blank filled as 'Not Specified': 10
+  Age: filled with median by Job_Level: 33
+  Annual_Salary_INR: filled with median by Department + Job_Level: 33
+  Training_Hours: filled with median by Department: 24
+  Performance_Rating: left blank on purpose: 43
+
+VALIDATION CHECKS
+  PASS - Employee_ID is unique
+  PASS - No duplicate rows
+  PASS - Only 6 departments
+  PASS - Age within 18-65
+  PASS - Salary within range
+  PASS - Rating 1-5 or blank
+  PASS - Training hours within 0-200
+  PASS - No joining date in the future
+  PASS - Exit date not before joining
+  PASS - Active employees have no exit date
+  PASS - Age at joining at least 18
+
+MISSING VALUES (raw)
+Employee_ID             0
+Gender                 16
+Age                    25
+Department             21
+Job_Title               0
+Job_Level               0
+City                   10
+Date_of_Joining         0
+Annual_Salary_INR      26
+Performance_Rating     35
+Training_Hours         22
+Employment_Status       0
+Date_of_Exit          431
+
+MISSING VALUES (clean)
+Employee_ID                         0
+Gender                              0
+Age                                 0
+Department                          0
+Job_Title                           0
+Job_Level                           0
+City                                0
+Date_of_Joining                     0
+Annual_Salary_INR                   0
+Performance_Rating                 43
+Training_Hours                      0
+Employment_Status                   0
+Date_of_Exit                      420
+Exit_Date_Issue_Flag                0
+Age_Imputed_Flag                    0
+Annual_Salary_INR_Imputed_Flag      0
+Training_Hours_Imputed_Flag         0
+Tenure_Years                        5
+
+NUMERIC SUMMARY
+                    count       mean        std        min        25%        50%         75%        max
+Age                 500.0      30.87       8.42      21.00      25.00      28.00       36.00       56.0
+Annual_Salary_INR   500.0  805513.00  496875.51  300000.00  452000.00  595500.00  1014250.00  2499000.0
+Performance_Rating  457.0       3.30       0.98       1.00       3.00       3.00        4.00        5.0
+Training_Hours      500.0      40.54      23.18       0.00      21.00      40.00       60.00       80.0
+Tenure_Years        495.0       3.25       2.56       0.08       1.18       2.52        4.89        9.8
+
+BY DEPARTMENT
+                 Employees  Median_Salary  Avg_Rating  Exit_Rate_pct
+Department                                                          
+Finance                 69       598000.0        3.27          18.84
+Human Resources         85       659000.0        3.26          18.82
+IT                      88       567500.0         3.5          17.05
+Marketing               80       772500.0        3.28          16.25
+Operations              87       622000.0        3.11          16.09
+Sales                   91       537000.0        3.36          15.38
