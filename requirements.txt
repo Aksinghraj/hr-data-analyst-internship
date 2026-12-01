@@ -1,2 +1,5 @@
 pandas
 numpy
+scipy
+matplotlib>=3.9
+openpyxl

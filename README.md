@@ -29,3 +29,16 @@ python 2_clean_data.py
 5. Recovered department from job title and filled age, salary and training hours with group medians (flagged)
 6. Left missing performance ratings blank on purpose
 7. Ran 11 automated validation checks
+
+## Week 2: Statistical Analysis and Trend Identification
+| File | Description |
+|---|---|
+| `3_analysis.py` | Descriptive statistics, charts, correlations and hypothesis tests |
+| `hr_analysis_results.xlsx` | Statistical outputs and data summaries |
+| `Ankit_Singh_Week2_Report.docx` | Report with findings and visualizations |
+| `chart1` to `chart6` PNG files | Charts created by the script |
+
+Run after Week 1 (uses `hr_cleaned_data.csv`):
+```bash
+python 3_analysis.py
+```
