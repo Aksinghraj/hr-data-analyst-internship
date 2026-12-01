@@ -42,3 +42,14 @@ Run after Week 1 (uses `hr_cleaned_data.csv`):
 ```bash
 python 3_analysis.py
 ```
+
+## Week 3: Data Visualization and Reporting
+| File | Description |
+|---|---|
+| `4_dashboard.py` | Builds the dashboard |
+| `hr_dashboard.html` | Interactive dashboard (download and open in a browser) |
+| `Ankit_Singh_Week3_Report.docx` | Report explaining the visualizations and recommendations |
+
+Run: `python 4_dashboard.py`
+
+![Dashboard preview](dashboard_preview.png)
