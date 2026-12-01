@@ -3,3 +3,5 @@ numpy
 scipy
 matplotlib>=3.9
 openpyxl
+scikit-learn
+joblib

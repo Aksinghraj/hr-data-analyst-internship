@@ -53,3 +53,22 @@ python 3_analysis.py
 Run: `python 4_dashboard.py`
 
 ![Dashboard preview](dashboard_preview.png)
+
+## Week 4: Predictive Analytics (Employee Attrition)
+Uses a separate **simulated** dataset. Selected model: logistic regression, test ROC AUC 0.735.
+
+| File | Description |
+|---|---|
+| `5_generate_model_data.py` | Creates `hr_attrition_model_data.csv` |
+| `6_attrition_model.py` | Training, tuning and evaluation |
+| `attrition_model.joblib` | Saved model (scikit-learn 1.9.1) |
+| `model_results.txt`, `test_predictions.csv` | Results |
+| `model_*.png` | Evaluation charts |
+| `Ankit_Singh_Week4_Report.docx` | Report |
+
+```bash
+python 5_generate_model_data.py
+python 6_attrition_model.py
+```
+
+![ROC curves](model_roc_curves.png)

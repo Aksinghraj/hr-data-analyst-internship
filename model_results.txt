@@ -1,0 +1,69 @@
+Rows: 2000  Train: 1500  Test: 500
+Attrition rate all/train/test: 0.1910 / 0.1913 / 0.1900
+Missing values:
+Training_Hours      60
+Job_Satisfaction    80
+Commute_km          60
+
+CROSS-VALIDATION
+              Model  CV_AUC  CV_AUC_std                                                                             Best_Settings
+           Baseline  0.5000      0.0000                                                                                        {}
+Logistic Regression  0.7381      0.0265                                      {'model__C': 0.1, 'model__class_weight': 'balanced'}
+      Decision Tree  0.6733      0.0309 {'model__class_weight': 'balanced', 'model__max_depth': 5, 'model__min_samples_leaf': 50}
+      Random Forest  0.7191      0.0319       {'model__class_weight': None, 'model__max_depth': 4, 'model__min_samples_leaf': 30}
+
+Selected model: Logistic Regression   Threshold: 0.50
+
+TEST RESULTS (threshold 0.50)
+                     Accuracy  Precision  Recall     F1  ROC_AUC  PR_AUC  Brier
+Baseline                0.810      0.000   0.000  0.000    0.500   0.190  0.154
+Logistic Regression     0.642      0.306   0.695  0.424    0.735   0.415  0.216
+Decision Tree           0.708      0.338   0.558  0.421    0.678   0.294  0.236
+Random Forest           0.810      0.000   0.000  0.000    0.706   0.372  0.143
+
+SELECTED MODEL BY THRESHOLD
+                Accuracy  Precision  Recall     F1  ROC_AUC  PR_AUC  Brier
+threshold 0.50     0.642      0.306   0.695  0.424    0.735   0.415  0.216
+
+Confusion matrix [[TN FP][FN TP]]: [[255, 150], [29, 66]]
+Test ROC AUC 95% interval: 0.681 to 0.786
+
+PERMUTATION IMPORTANCE
+Job_Satisfaction         0.0880
+Tenure_Years             0.0596
+Years_Since_Promotion    0.0384
+Salary_Ratio             0.0371
+Overtime                 0.0307
+Job_Level                0.0179
+Commute_km               0.0123
+Training_Hours           0.0048
+Performance_Rating      -0.0014
+Department              -0.0026
+
+RISK GROUPS
+         count  sum  mean
+band                     
+Lowest     100    5  0.05
+Low        100    9  0.09
+Middle     100   19  0.19
+High       100   19  0.19
+Highest    100   43  0.43
+
+COEFFICIENTS (numeric features are per 1 standard deviation)
+num__Job_Satisfaction             -0.685
+num__Tenure_Years                 -0.487
+num__Salary_Ratio                 -0.386
+cat__Job_Level_Senior             -0.280
+cat__Department_Operations        -0.266
+cat__Department_IT                -0.073
+cat__Department_Marketing         -0.032
+num__Performance_Rating           -0.025
+cat__Job_Level_Mid                -0.009
+cat__Department_Finance            0.047
+cat__Department_Sales              0.077
+num__Training_Hours                0.095
+num__Commute_km                    0.235
+cat__Department_Human Resources    0.247
+cat__Job_Level_Junior              0.290
+num__Years_Since_Promotion         0.404
+cat__Overtime_Yes                  0.721
